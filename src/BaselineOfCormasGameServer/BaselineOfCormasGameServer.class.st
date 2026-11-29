@@ -19,5 +19,6 @@ BaselineOfCormasGameServer >> baseline: spec [
 
 		"Packages"
 		spec package: 'Cormas-GameServer' with: [ spec requires: #('ZincHTTPComponents') ].
+		spec package: 'Cormas-GameServer-UI' with: [ spec requires: #('Cormas-GameServer') ].
 		spec package: 'Cormas-GameServer-Tests' with: [ spec requires: #('Cormas-GameServer') ] ].
 ]
