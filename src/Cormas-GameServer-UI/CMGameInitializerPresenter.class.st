@@ -37,6 +37,7 @@ CMGameInitializerPresenter class >> example [
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInConnectedMode [
 	addressLabel label: 'http://localhost:' , game server portNumber printString , '/gm'.
+	addressLabel show.
 	statusLabel
 		displayColor: [ Color green ];
 		label: 'Connected'.
@@ -49,6 +50,7 @@ CMGameInitializerPresenter >> beInConnectedMode [
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInDisconnectedMode [
 	addressLabel label: ''.
+	addressLabel hide.
 	statusLabel
 		displayColor: [ Color red ];
 		label: 'Disconnected'.
@@ -110,13 +112,13 @@ CMGameInitializerPresenter >> defaultLayout [
 			borderWidth: 0;
 			beColumnNotHomogeneous;
 			column: 2 expand: true;
-			build: [ :builder | builder
-				add: 'Address:';
-				add: addressLabel;
-				nextRow;
+				build: [ :builder | builder
 				add: 'Status:';
 				add: statusLabel;
-				nextRow ]) height: 80;
+				nextRow;
+				add: '';
+				add: addressLabel;
+				nextRow ]) height: 70;
 		add: (SpBoxLayout newLeftToRight
 			spacing: 2;
 			add: connectButton;

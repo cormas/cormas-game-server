@@ -62,9 +62,13 @@ CMGamePresenter >> presenterWindowTitle [
 { #category : 'as yet unclassified' }
 CMGamePresenter >> settingsGameServer [
 	<fancyNotebookPageOrder: 10>
-	
 	^ SpNotebookPage
 		title: 'Game server'
 		icon: (self iconNamed: #remote)
-		provider: [ self instantiate: CMGameInitializerPresenter on: self game ]
+		provider: [
+			(self game isKindOf: CMGame) ifFalse: [
+				self
+					initializeSimulationInit: self cormasModel class availableInitSelectors first
+					control: self cormasModel class availableControlSelectors first ].
+			self instantiate: CMGameInitializerPresenter on: self game ]
 ]
