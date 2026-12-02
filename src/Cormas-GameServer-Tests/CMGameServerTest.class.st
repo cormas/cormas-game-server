@@ -42,6 +42,18 @@ CMGameServerTest >> testBonjourWithoutNameIsNotRegistered [
 ]
 
 { #category : 'tests' }
+CMGameServerTest >> testBusyPortMovesToTheNextFreePort [
+	| otherProgram busyPort |
+	otherProgram := ZnNetworkingUtils serverSocketOn: 0.
+	busyPort := otherProgram port.
+	[ server startOn: busyPort.
+	self assert: server portNumber > busyPort ]
+		ensure: [
+			server stop.
+			otherProgram destroy ]
+]
+
+{ #category : 'tests' }
 CMGameServerTest >> testDisconnectedPlayerStaysOffline [
 	self connect: (CMFakeWebSocket sayingBonjour: 'alice').
 	self assert: server clients size equals: 1.
@@ -52,6 +64,26 @@ CMGameServerTest >> testDisconnectedPlayerStaysOffline [
 CMGameServerTest >> testEmptyNameIsNotRegistered [
 	self connect: (CMFakeWebSocket sayingBonjour: '').
 	self assert: server clients isEmpty
+]
+
+{ #category : 'tests' }
+CMGameServerTest >> testFreePortIsUsed [
+	| socket freePort |
+	socket := ZnNetworkingUtils serverSocketOn: 0.
+	freePort := socket port.
+	socket destroy.
+	server startOn: freePort.
+	[ self assert: server portNumber equals: freePort ]
+		ensure: [ server stop ]
+]
+
+{ #category : 'tests' }
+CMGameServerTest >> testNoFreePortRaisesAnError [
+	| otherPrograms |
+	otherPrograms := (18100 to: 18120) collect: [ :port | ZnNetworkingUtils serverSocketOn: port ].
+	[ self should: [ server startOn: 18100 ] raise: Error.
+	self deny: server isRunning ]
+		ensure: [ otherPrograms do: [ :each | each destroy ] ]
 ]
 
 { #category : 'tests' }
@@ -88,20 +120,6 @@ CMGameServerTest >> testReconnectKeepsRole [
 CMGameServerTest >> testSilentPhoneIsNotRegistered [
 	self connect: CMFakeWebSocket new.
 	self assert: server clients isEmpty
-]
-
-{ #category : 'tests' }
-CMGameServerTest >> testStartingStopsOldServerOnSamePort [
-	| old new |
-	old := CMGameServer new.
-	new := CMGameServer new.
-	old startOn: 18082.
-	[ new startOn: 18082.
-	self deny: old isRunning.
-	self assert: new isRunning ]
-		ensure: [
-			old stop.
-			new stop ]
 ]
 
 { #category : 'tests' }

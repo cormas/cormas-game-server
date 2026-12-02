@@ -294,11 +294,10 @@ CMGameServer >> startOn: aPortNumber [
 
 { #category : 'as yet unclassified' }
 CMGameServer >> startZincFrom: aPortNumber [
-	"Start on the first free port from aPortNumber"
 	aPortNumber to: aPortNumber + 20 do: [ :port |
-		[ ^ ZnServer startOn: port ]
-			on: Error
-			do: [ :e | self log: 'Port ' , port printString , ' is busy, trying the next one' ] ].
+		([ (ZnNetworkingUtils serverSocketOn: port) destroy. true ] on: Error do: [ :e | false ])
+			ifTrue: [ ^ ZnServer startOn: port ]
+			ifFalse: [ self log: 'Port ' , port printString , ' is busy, trying the next one' ] ].
 	self error: 'No free port between ' , aPortNumber printString , ' and ' , (aPortNumber + 20) printString
 ]
 

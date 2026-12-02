@@ -3,7 +3,7 @@ Class {
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'game',
-		'portNumberInput',
+		'portLabel',
 		'statusLabel',
 		'connectButton',
 		'inspectServerButton',
@@ -35,32 +35,26 @@ CMGameInitializerPresenter class >> example [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInConnectedMode [
-
-	portNumberInput disable.
-
+	portLabel label: game server portNumber printString.
 	statusLabel
 		displayColor: [ Color green ];
 		label: 'Connected'.
-		
 	connectButton
 		icon: (self iconNamed: #cancel);
 		label: 'Disconnect';
-		action: [ self stopServer ].
+		action: [ self stopServer ]
 ]
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInDisconnectedMode [
-
-	portNumberInput enable.
-
+	portLabel label: 'chosen when you connect'.
 	statusLabel
 		displayColor: [ Color red ];
-		label: 'Diconnected'.
-		
+		label: 'Disconnected'.
 	connectButton
 		icon: CMIcons runIcon;
 		label: 'Connect';
-		action: [ self startServer ].
+		action: [ self startServer ]
 ]
 
 { #category : 'initialization' }
@@ -114,8 +108,8 @@ CMGameInitializerPresenter >> defaultLayout [
 			beColumnNotHomogeneous;
 			column: 2 expand: true;
 			build: [ :builder | builder
-				add: 'Port number:';
-				add: portNumberInput;
+				add: 'Port:';
+				add: portLabel;
 				nextRow;
 				add: 'Status:';
 				add: statusLabel;
@@ -144,23 +138,17 @@ CMGameInitializerPresenter >> example [
 
 { #category : 'initialization' }
 CMGameInitializerPresenter >> initializeFromExistingServer [
-
 	game server isRunning
 		ifTrue: [
-			portNumberInput number: game server portNumber.
 			self beInConnectedMode.
 			self showConnectedClients ]
-		ifFalse: [
-			portNumberInput number: self class defaultPortNumber.
-			self beInDisconnectedMode ]
+		ifFalse: [ self beInDisconnectedMode ]
 ]
 
 { #category : 'initialization' }
 CMGameInitializerPresenter >> initializePresenters [
 	
-	portNumberInput := self newNumberInput
-		number: self class defaultPortNumber;
-		yourself.
+	portLabel := self newLabel.
 		
 	connectedClientsTable := self newTable
 		hideColumnHeaders;
@@ -199,8 +187,6 @@ CMGameInitializerPresenter >> initializePresenters [
 		action: [ self stopAllServers ];
 		yourself.
 	self initializeFromExistingServer
-		
-
 ]
 
 { #category : 'initialization' }
@@ -226,8 +212,7 @@ CMGameInitializerPresenter >> showConnectedClients [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> startServer [
-	game server startOn: portNumberInput number.
-	portNumberInput number: game server portNumber.
+	game server startOn: self class defaultPortNumber.
 	self beInConnectedMode
 ]
 
