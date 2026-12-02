@@ -5,7 +5,8 @@ Class {
 		'number',
 		'phases',
 		'position',
-		'record'
+		'record',
+		'results'
 	],
 	#category : 'Cormas-GameServer-Game',
 	#package : 'Cormas-GameServer',
@@ -50,9 +51,20 @@ CMGameRound >> record [
 ]
 
 { #category : 'initialization' }
+CMGameRound >> results [
+	^ results
+]
+
+{ #category : 'initialization' }
+CMGameRound >> resultsOf: aKey [
+	^ results at: aKey ifAbsentPut: [ Dictionary new ]
+]
+
+{ #category : 'initialization' }
 CMGameRound >> setNumber: anInteger phases: aCollection [
 	number := anInteger.
 	phases := aCollection asOrderedCollection.
 	position := 1.
-	record := OrderedCollection new
+	record := OrderedCollection new.
+	results := Dictionary new
 ]

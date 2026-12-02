@@ -2,12 +2,18 @@ Class {
 	#name : 'CMGamePhase',
 	#superclass : 'Object',
 	#instVars : [
+		'game',
 		'actions'
 	],
 	#category : 'Cormas-GameServer-Game',
 	#package : 'Cormas-GameServer',
 	#tag : 'Game'
 }
+
+{ #category : 'instance creation' }
+CMGamePhase class >> of: aGame [
+	^ self new setGame: aGame
+]
 
 { #category : 'accessing' }
 CMGamePhase >> accepts: aValue from: aPlayer [
@@ -29,6 +35,11 @@ CMGamePhase >> actionsVisibleTo: aPlayer [
 { #category : 'accessing' }
 CMGamePhase >> canPlay: aPlayer [
 	^ self roles includes: aPlayer role
+]
+
+{ #category : 'initialization' }
+CMGamePhase >> game [
+	^ game
 ]
 
 { #category : 'initialization' }
@@ -57,6 +68,11 @@ CMGamePhase >> roles [
 	^ #()
 ]
 
+{ #category : 'initialization' }
+CMGamePhase >> setGame: aGame [
+	game := aGame
+]
+
 { #category : 'accessing' }
 CMGamePhase >> start [
 	^ self
@@ -70,4 +86,9 @@ CMGamePhase >> submit: aValue from: aPlayer [
 		at: aPlayer name
 		put: (CMGameAction player: aPlayer name role: aPlayer role value: aValue).
 	^ 'ok'
+]
+
+{ #category : 'as yet unclassified' }
+CMGamePhase >> valueOf: aRole ifNone: aBlock [
+	^ (self actions detect: [ :each | each role = aRole ] ifNone: [ ^ aBlock value ]) value
 ]

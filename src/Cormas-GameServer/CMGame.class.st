@@ -34,7 +34,7 @@ CMGame >> currentRound [
 
 { #category : 'as yet unclassified' }
 CMGame >> history [
-	^ rounds collect: [ :round | round number -> round record ]
+	^ rounds copy
 ]
 
 { #category : 'initialization' }
@@ -91,6 +91,11 @@ CMGame >> proceed [
 	self currentRound endPhase.
 	self currentRound isOver ifFalse: [ ^ self currentRound currentPhase start ].
 	rounds size < self numberOfRounds ifTrue: [ self newRound ]
+]
+
+{ #category : 'as yet unclassified' }
+CMGame >> reportOf: aCommunity [
+	^ self currentRound resultsOf: aCommunity
 ]
 
 { #category : 'accessing' }
