@@ -5,8 +5,9 @@ Outputs describe what should be sent to clients, broadcast, logged, etc.
 Class {
 	#name : 'CMGameOutput',
 	#superclass : 'Object',
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Protocol',
+	#package : 'Cormas-GameServer',
+	#tag : 'Protocol'
 }
 
 { #category : 'accessing' }

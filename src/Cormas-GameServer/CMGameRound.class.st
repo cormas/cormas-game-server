@@ -7,8 +7,9 @@ Class {
 		'position',
 		'record'
 	],
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Game',
+	#package : 'Cormas-GameServer',
+	#tag : 'Game'
 }
 
 { #category : 'as yet unclassified' }

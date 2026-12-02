@@ -4,8 +4,9 @@ Class {
 	#instVars : [
 		'actions'
 	],
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Game',
+	#package : 'Cormas-GameServer',
+	#tag : 'Game'
 }
 
 { #category : 'accessing' }

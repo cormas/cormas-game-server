@@ -7,8 +7,9 @@ Class {
 		'role',
 		'handshake'
 	],
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Server',
+	#package : 'Cormas-GameServer',
+	#tag : 'Server'
 }
 
 { #category : 'instance creation' }

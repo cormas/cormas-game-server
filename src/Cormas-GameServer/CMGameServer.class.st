@@ -10,8 +10,9 @@ Class {
 		'whenClientConnectedBlock',
 		'whenClientDisconnectedBlock'
 	],
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Server',
+	#package : 'Cormas-GameServer',
+	#tag : 'Server'
 }
 
 { #category : 'as yet unclassified' }

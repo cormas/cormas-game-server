@@ -12,8 +12,9 @@ Class {
 		'value',
 		'time'
 	],
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Game',
+	#package : 'Cormas-GameServer',
+	#tag : 'Game'
 }
 
 { #category : 'accessing' }
@@ -21,6 +22,14 @@ CMGameAction class >> fromDictionary: aDictionary [
 	"Build and return an instance from a decoded JSON dictionary.
 This method should validate required keys and signal an error if missing/invalid."
 	self subclassResponsibility
+]
+
+{ #category : 'as yet unclassified' }
+CMGameAction class >> player: aPlayerName role: aRole value: aValue [
+	^ self new
+		setPlayer: aPlayerName
+		role: aRole
+		value: aValue
 ]
 
 { #category : 'accessing' }
