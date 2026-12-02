@@ -37,7 +37,6 @@ CMGameInitializerPresenter class >> example [
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInConnectedMode [
 	addressLabel label: 'http://localhost:' , game server portNumber printString , '/gm'.
-	copyButton enable.
 	statusLabel
 		displayColor: [ Color green ];
 		label: 'Connected'.
@@ -50,7 +49,6 @@ CMGameInitializerPresenter >> beInConnectedMode [
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInDisconnectedMode [
 	addressLabel label: ''.
-	copyButton disable.
 	statusLabel
 		displayColor: [ Color red ];
 		label: 'Disconnected'.
@@ -105,7 +103,6 @@ CMGameInitializerPresenter >> connectPresenters [
 
 { #category : 'layout' }
 CMGameInitializerPresenter >> defaultLayout [
-	
 	^ SpBoxLayout newTopToBottom
 		borderWidth: 5;
 		spacing: 10;
@@ -115,17 +112,17 @@ CMGameInitializerPresenter >> defaultLayout [
 			column: 2 expand: true;
 			build: [ :builder | builder
 				add: 'Address:';
-				add: copyButton;
+				add: addressLabel;
 				nextRow;
 				add: 'Status:';
 				add: statusLabel;
-				nextRow ]) height: 70;
+				nextRow ]) height: 80;
 		add: (SpBoxLayout newLeftToRight
 			spacing: 2;
 			add: connectButton;
 			add: inspectServerButton width: 40;
 			yourself) expand: false;
-			add: (SpBoxLayout newLeftToRight
+		add: (SpBoxLayout newLeftToRight
 			spacing: 2;
 			add: stopAllButton;
 			yourself) expand: false;
@@ -153,13 +150,11 @@ CMGameInitializerPresenter >> initializeFromExistingServer [
 
 { #category : 'initialization' }
 CMGameInitializerPresenter >> initializePresenters [
-	
-	addressLabel := self newLabel.
-	copyButton := self newButton
-		label: 'Copy';
-		action: [ Clipboard clipboardText: addressLabel label ];
+			addressLabel := self newLink
+		action: [
+			Clipboard clipboardText: addressLabel label.
+			self inform: 'Copied' ];
 		yourself.
-		
 	connectedClientsTable := self newTable
 		hideColumnHeaders;
 		addColumn: (SpImageTableColumn new
@@ -176,17 +171,13 @@ CMGameInitializerPresenter >> initializePresenters [
 			title: 'Role'
 			evaluated: [ :client | client role roleName ]);
 		yourself.
-		
 	self buildTableMenu.
-	
 	statusLabel := self newLabel.
 	connectButton := self newButton.
-		
 	inspectServerButton := self newButton
 		help: 'Inspect server';
 		icon: (self iconNamed: #smallInspectIt);
 		yourself.
-		
 	startGameButton := self newButton
 		label: 'Start Game';
 		icon: CMIcons playIcon;
