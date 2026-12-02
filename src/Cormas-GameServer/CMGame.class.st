@@ -94,8 +94,8 @@ CMGame >> proceed [
 ]
 
 { #category : 'as yet unclassified' }
-CMGame >> reportOf: aCommunity [
-	^ self currentRound resultsOf: aCommunity
+CMGame >> resultsOf: aKey [
+	^ self currentRound resultsOf: aKey
 ]
 
 { #category : 'accessing' }
