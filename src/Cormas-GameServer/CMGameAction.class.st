@@ -6,6 +6,12 @@ CMFisheryAction << #CMHarvestAction ...
 Class {
 	#name : 'CMGameAction',
 	#superclass : 'Object',
+	#instVars : [
+		'player',
+		'role',
+		'value',
+		'time'
+	],
 	#category : 'Cormas-GameServer',
 	#package : 'Cormas-GameServer'
 }
@@ -21,4 +27,32 @@ This method should validate required keys and signal an error if missing/invalid
 CMGameAction class >> type [
 	"Return the message type string used on the wire, for example 'bonjour' or 'harvest'."
 	self subclassResponsibility
+]
+
+{ #category : 'initialization' }
+CMGameAction >> player [
+	^ player
+]
+
+{ #category : 'initialization' }
+CMGameAction >> role [
+	^ role
+]
+
+{ #category : 'initialization' }
+CMGameAction >> setPlayer: aPlayerName role: aRole value: aValue [
+	player := aPlayerName.
+	role := aRole.
+	value := aValue.
+	time := DateAndTime now
+]
+
+{ #category : 'initialization' }
+CMGameAction >> time [
+	^ time
+]
+
+{ #category : 'initialization' }
+CMGameAction >> value [
+	^ value
 ]

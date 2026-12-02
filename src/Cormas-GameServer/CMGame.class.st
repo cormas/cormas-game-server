@@ -61,7 +61,7 @@ CMGame >> isPlaying [
 { #category : 'as yet unclassified' }
 CMGame >> newRound [
 	| round |
-	round := CMRound number: rounds size + 1 phases: (self phasesForRound: rounds size + 1).
+	round := CMGameRound number: rounds size + 1 phases: (self phasesForRound: rounds size + 1).
 	rounds add: round.
 	self beginRound: round.
 	round currentPhase start

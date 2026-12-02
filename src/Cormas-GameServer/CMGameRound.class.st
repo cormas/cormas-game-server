@@ -1,5 +1,5 @@
 Class {
-	#name : 'CMRound',
+	#name : 'CMGameRound',
 	#superclass : 'Object',
 	#instVars : [
 		'number',
@@ -12,44 +12,44 @@ Class {
 }
 
 { #category : 'as yet unclassified' }
-CMRound class >> number: anInteger phases: aCollection [
+CMGameRound class >> number: anInteger phases: aCollection [
 	^ self new setNumber: anInteger phases: aCollection
 ]
 
 { #category : 'accessing' }
-CMRound >> currentPhase [
+CMGameRound >> currentPhase [
 	^ phases at: position
 ]
 
 { #category : 'accessing' }
-CMRound >> endPhase [
+CMGameRound >> endPhase [
 	self currentPhase resolve.
 	record add: self currentPhase name -> self currentPhase actions.
 	position := position + 1
 ]
 
 { #category : 'accessing' }
-CMRound >> isOver [
+CMGameRound >> isOver [
 	^ position > phases size
 ]
 
 { #category : 'accessing' }
-CMRound >> number [
+CMGameRound >> number [
 	^ number
 ]
 
 { #category : 'accessing' }
-CMRound >> phases [
+CMGameRound >> phases [
 	^ phases
 ]
 
 { #category : 'accessing' }
-CMRound >> record [
+CMGameRound >> record [
 	^ record
 ]
 
 { #category : 'initialization' }
-CMRound >> setNumber: anInteger phases: aCollection [
+CMGameRound >> setNumber: anInteger phases: aCollection [
 	number := anInteger.
 	phases := aCollection asOrderedCollection.
 	position := 1.
