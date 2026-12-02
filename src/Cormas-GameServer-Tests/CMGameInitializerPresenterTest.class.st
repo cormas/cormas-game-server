@@ -10,6 +10,11 @@ Class {
 }
 
 { #category : 'running' }
+CMGameInitializerPresenterTest >> addressShown [
+	^ (presenter instVarNamed: 'addressLabel') label
+]
+
+{ #category : 'running' }
 CMGameInitializerPresenterTest >> portShown [
 	^ (presenter instVarNamed: 'portLabel') label
 ]
@@ -28,6 +33,11 @@ CMGameInitializerPresenterTest >> tearDown [
 ]
 
 { #category : 'tests' }
+CMGameInitializerPresenterTest >> testBeforeConnectingNoAddressIsShown [
+	self assert: self addressShown equals: 'shown when you connect'
+]
+
+{ #category : 'tests' }
 CMGameInitializerPresenterTest >> testBeforeConnectingThePortIsNotChosen [
 	self assert: self portShown equals: 'chosen when you connect'
 ]
@@ -39,6 +49,14 @@ CMGameInitializerPresenterTest >> testConnectShowsTheChosenPort [
 ]
 
 { #category : 'tests' }
+CMGameInitializerPresenterTest >> testConnectShowsTheGameMasterAddress [
+	presenter startServer.
+	self
+		assert: self addressShown
+		equals: 'http://localhost:' , game server portNumber printString , '/gm'
+]
+
+{ #category : 'tests' }
 CMGameInitializerPresenterTest >> testConnectStartsFromTheDefaultPort [
 	presenter startServer.
 	self assert: game server isRunning.
@@ -46,9 +64,16 @@ CMGameInitializerPresenterTest >> testConnectStartsFromTheDefaultPort [
 ]
 
 { #category : 'tests' }
+CMGameInitializerPresenterTest >> testCopyPutsTheAddressInTheClipboard [
+	presenter startServer.
+	(presenter instVarNamed: 'copyButton') click.
+	self assert: Clipboard clipboardText asString equals: self addressShown
+]
+
+{ #category : 'tests' }
 CMGameInitializerPresenterTest >> testDisconnectForgetsThePort [
 	presenter startServer.
 	presenter stopServer.
 	self deny: game server isRunning.
-	self assert: self portShown equals: 'chosen when you connect'
+	self assert: self addressShown equals: 'shown when you connect'
 ]

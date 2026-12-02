@@ -3,7 +3,8 @@ Class {
 	#superclass : 'SpPresenter',
 	#instVars : [
 		'game',
-		'portLabel',
+		'addressLabel',
+		'copyButton',
 		'statusLabel',
 		'connectButton',
 		'inspectServerButton',
@@ -35,7 +36,8 @@ CMGameInitializerPresenter class >> example [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInConnectedMode [
-	portLabel label: game server portNumber printString.
+	addressLabel label: 'http://localhost:' , game server portNumber printString , '/gm'.
+	copyButton enable.
 	statusLabel
 		displayColor: [ Color green ];
 		label: 'Connected'.
@@ -47,14 +49,18 @@ CMGameInitializerPresenter >> beInConnectedMode [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> beInDisconnectedMode [
-	portLabel label: 'chosen when you connect'.
+	addressLabel label: ''.
+	copyButton disable.
 	statusLabel
 		displayColor: [ Color red ];
 		label: 'Disconnected'.
-	connectButton
+		connectButton
 		icon: CMIcons runIcon;
 		label: 'Connect';
-		action: [ self startServer ]
+		action: [
+			self startServer.
+			WebBrowser openOn: 'http://localhost:' , game server portNumber printString , '/projection'.
+			WebBrowser openOn: addressLabel label ]
 ]
 
 { #category : 'initialization' }
@@ -108,8 +114,8 @@ CMGameInitializerPresenter >> defaultLayout [
 			beColumnNotHomogeneous;
 			column: 2 expand: true;
 			build: [ :builder | builder
-				add: 'Port:';
-				add: portLabel;
+				add: 'Address:';
+				add: copyButton;
 				nextRow;
 				add: 'Status:';
 				add: statusLabel;
@@ -148,7 +154,11 @@ CMGameInitializerPresenter >> initializeFromExistingServer [
 { #category : 'initialization' }
 CMGameInitializerPresenter >> initializePresenters [
 	
-	portLabel := self newLabel.
+	addressLabel := self newLabel.
+	copyButton := self newButton
+		label: 'Copy';
+		action: [ Clipboard clipboardText: addressLabel label ];
+		yourself.
 		
 	connectedClientsTable := self newTable
 		hideColumnHeaders;
