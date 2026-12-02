@@ -150,6 +150,11 @@ CMGameServer >> closeAllClients [
 ]
 
 { #category : 'as yet unclassified' }
+CMGameServer >> gameMasterPage [
+	^ self subclassResponsibility
+]
+
+{ #category : 'as yet unclassified' }
 CMGameServer >> handleData: aDictionary forClient: aClient [
 	
 	| type |
@@ -241,10 +246,30 @@ CMGameServer >> log: anObject [
 	anObject asString traceCr
 ]
 
+{ #category : 'as yet unclassified' }
+CMGameServer >> mapSharedFilesOn: aDispatcher [
+	(self sharedWebFolder exists
+		ifTrue: [ self sharedWebFolder files ]
+		ifFalse: [ #() ]) do: [ :file |
+			aDispatcher map: '/cormas/' , file basename to: [ :request :response |
+				response entity: (ZnEntity
+					with: (file binaryReadStreamDo: [ :stream | stream upToEnd ])
+					type: (ZnMimeType forFilenameExtension: file extension)).
+				response ] ].
+	aDispatcher map: '/projection' to: [ :request :response |
+		response entity: (ZnEntity html: (self projection pageFrom: self gameMasterPage)).
+		response ]
+]
+
 { #category : 'accessing' }
 CMGameServer >> portNumber [
 
 	^ server port
+]
+
+{ #category : 'as yet unclassified' }
+CMGameServer >> projection [
+	^ CMGameProjection new
 ]
 
 { #category : 'as yet unclassified' }
@@ -257,7 +282,7 @@ CMGameServer >> readLoopForClient: aClient [
 		[ aClient isConnected ] whileTrue: [
 			[
 				data :=aClient readMessage. "blocks until a frame arrives or socket closes"
-				data ifNotNil: [ self handleData: data forClient: aClient ]
+				data ifNotNil: [ self receive: data from: aClient ]
 			] on: ConnectionTimedOut do: [
 				"This happens when client is inactive for a long time. In this case, we disconnect the client
 				and exit the loop"
@@ -271,8 +296,21 @@ CMGameServer >> readLoopForClient: aClient [
 ]
 
 { #category : 'as yet unclassified' }
+CMGameServer >> receive: aDictionary from: aClient [
+	(self projection accepts: aDictionary from: aClient) ifFalse: [ ^ self ].
+	self handleData: aDictionary forClient: aClient
+]
+
+{ #category : 'as yet unclassified' }
 CMGameServer >> refuses: aClient [
 	^ false
+]
+
+{ #category : 'as yet unclassified' }
+CMGameServer >> sharedWebFolder [
+	^ (IceRepository registry
+		detect: [ :repository | repository includesPackageNamed: 'Cormas-GameServer' ]
+		ifNone: [ ^ FileSystem memory root ]) location / 'web'
 ]
 
 { #category : 'accessing' }
