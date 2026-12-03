@@ -1,8 +1,9 @@
 Class {
 	#name : 'CMGameRegisteredOutput',
 	#superclass : 'CMGameOutput',
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Protocol',
+	#package : 'Cormas-GameServer',
+	#tag : 'Protocol'
 }
 
 { #category : 'accessing' }

@@ -1,8 +1,9 @@
 Class {
 	#name : 'CMGameNoRole',
 	#superclass : 'CMGameRole',
-	#category : 'Cormas-GameServer',
-	#package : 'Cormas-GameServer'
+	#category : 'Cormas-GameServer-Roles',
+	#package : 'Cormas-GameServer',
+	#tag : 'Roles'
 }
 
 { #category : 'testing' }
