@@ -18,8 +18,7 @@ Class {
 
 { #category : 'accessing' }
 CMGameInitializerPresenter class >> defaultPortNumber [
-
-	^ 8080
+	^ 8079 + 20 atRandom
 ]
 
 { #category : 'examples' }
@@ -215,6 +214,7 @@ CMGameInitializerPresenter >> showConnectedClients [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> startServer [
+	self stopAllServers.
 	game server startOn: self class defaultPortNumber.
 	self beInConnectedMode
 ]
