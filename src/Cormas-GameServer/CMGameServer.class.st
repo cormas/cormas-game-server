@@ -144,8 +144,10 @@ CMGameServer >> clients [
 
 { #category : 'as yet unclassified' }
 CMGameServer >> closeAllClients [
-	mutex critical: [ 
-		self clients do: [ :client | [ client disconnect ] onErrorDo: [ :e | self log: e ] ].
+	mutex critical: [
+		self clients do: [ :client |
+			[ client sendMessage: (Dictionary new at: 'type' put: 'closed'; yourself).
+			client disconnect ] onErrorDo: [ :e | self log: e ] ].
 		clients removeAll ]
 ]
 

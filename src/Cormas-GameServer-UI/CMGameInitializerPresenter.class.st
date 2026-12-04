@@ -44,7 +44,7 @@ CMGameInitializerPresenter >> beInConnectedMode [
 	connectButton
 		icon: (self iconNamed: #cancel);
 		label: 'Disconnect';
-		action: [ self stopServer ]
+		action: [ self stopAllServers ]
 ]
 
 { #category : 'as yet unclassified' }
