@@ -7,6 +7,12 @@ Class {
 }
 
 { #category : 'testing' }
+CMGameRole class >> isGameMaster [
+	^ false
+
+]
+
+{ #category : 'testing' }
 CMGameRole class >> isRole [
 
 	^ true

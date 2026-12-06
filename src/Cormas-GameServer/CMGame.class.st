@@ -28,6 +28,12 @@ CMGame >> canStart [
 ]
 
 { #category : 'as yet unclassified' }
+CMGame >> catchUp: aClient [
+	^ self
+
+]
+
+{ #category : 'as yet unclassified' }
 CMGame >> currentRound [
 	^ rounds last
 ]
