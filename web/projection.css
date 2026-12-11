@@ -1,5 +1,1 @@
-.cormas-projection button:not([role="tab"]),
-.cormas-projection input,
-.cormas-projection select,
-.cormas-projection textarea,
 .cormas-projection .gm-control { display: none !important; }
