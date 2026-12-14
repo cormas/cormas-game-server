@@ -357,7 +357,6 @@ CMGameServer >> readLoopForClient: aClient [
 
 { #category : 'as yet unclassified' }
 CMGameServer >> receive: aDictionary from: aClient [
-	(self projection accepts: aDictionary from: aClient) ifFalse: [ ^ self ].
 	self handleData: aDictionary forClient: aClient
 ]
 
