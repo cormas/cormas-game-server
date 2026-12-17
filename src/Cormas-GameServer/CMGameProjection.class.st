@@ -26,7 +26,7 @@ CMGameProjection >> isProjection: aClient [
 CMGameProjection >> pageFrom: aGameMasterPage [
 	^ aGameMasterPage
 		copyReplaceAll: '</head>'
-		with: '<link rel="stylesheet" href="/cormas/projection.css"><script src="/cormas/projection.js"></script></head>'
+		with: '<link rel="stylesheet" href="cormas/projection.css"><script src="cormas/projection.js"></script></head>'
 ]
 
 { #category : 'as yet unclassified' }
