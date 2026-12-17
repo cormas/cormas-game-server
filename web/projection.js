@@ -1,5 +1,5 @@
 (() => {
-  if (location.pathname !== "/projection") return;
+  if (!location.pathname.endsWith("/projection")) return;
   const send = WebSocket.prototype.send;
   WebSocket.prototype.send = function (data) {
     let message;
