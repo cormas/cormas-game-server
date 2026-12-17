@@ -131,6 +131,14 @@ CMGameServer >> broadcastStartGame [
 		self clients do: #sendGameStartedMessage ]
 ]
 
+{ #category : 'testing' }
+CMGameServer >> client: newClient canReplace: oldClient [
+	"Whether newClient can take the place of a connected client with the same name. By default, only from the same browser."
+
+	^ (oldClient handshake at: 'token' ifAbsent: [ '' ])
+		= (newClient handshake at: 'token' ifAbsent: [ '' ])
+]
+
 { #category : 'as yet unclassified' }
 CMGameServer >> clientRegistered: aClient [
 	self game catchUp: aClient
@@ -190,12 +198,10 @@ CMGameServer >> handleWebSocket: ws [
 	client name isEmpty ifTrue: [ ^ self ].
 
 	accepted := mutex critical: [
-		| previous previousConnected sameBrowser |
+		| previous previousConnected |
 		previous := clients at: client name ifAbsent: [ client ].
 		previousConnected := previous ~~ client and: [ previous isConnected ].
-		sameBrowser := (previous handshake at: 'token' ifAbsent: [ '' ])
-			= (client handshake at: 'token' ifAbsent: [ '' ]).
-		((self refuses: client) or: [ previousConnected and: [ sameBrowser not ] ])
+		((self refuses: client) or: [ previousConnected and: [ (self client: client canReplace: previous) not ] ])
 			ifTrue: [ false ]
 			ifFalse: [
 				"Same name: the player is coming back, keep the role"
