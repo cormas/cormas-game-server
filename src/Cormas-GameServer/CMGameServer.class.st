@@ -345,14 +345,16 @@ CMGameServer >> readLoopForClient: aClient [
 
 	"Main read loop for this connection"
 	[ 
-		[ aClient isConnected ] whileTrue: [
+		[ [ aClient isConnected ] whileTrue: [
 			[
 				data :=aClient readMessage. "blocks until a frame arrives or socket closes"
 				data ifNotNil: [ self receive: data from: aClient ]
 			] on: ConnectionTimedOut do: [
 				"This happens when client is inactive for a long time. In this case, we disconnect the client
 				and exit the loop"
-				aClient disconnect ] ]
+				aClient disconnect ] ] ]
+			on: ConnectionClosed
+			do: [ :e | "The phone closed the connection" ]
 	] ensure: [ 
 		"Unregister only if this ws is still the current one for clientId (avoid racing with a fast reconnection)"
 		mutex critical: [ 

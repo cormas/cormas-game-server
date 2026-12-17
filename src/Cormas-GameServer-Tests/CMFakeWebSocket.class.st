@@ -5,7 +5,8 @@ Class {
 		'incoming',
 		'sent',
 		'connected',
-		'delay'
+		'delay',
+		'closedByThePhone'
 	],
 	#category : 'Cormas-GameServer-Tests',
 	#package : 'Cormas-GameServer-Tests'
@@ -17,6 +18,13 @@ CMFakeWebSocket class >> sayingBonjour: aName [
 	^ self new
 		receive: (Dictionary new at: 'type' put: 'bonjour'; at: 'name' put: aName; yourself);
 		yourself
+]
+
+{ #category : 'accessing' }
+CMFakeWebSocket >> beClosedByThePhone [
+	"After its messages, I signal ConnectionClosed, as a WebSocket whose phone closed it"
+
+	closedByThePhone := true
 ]
 
 { #category : 'initialization' }
@@ -36,6 +44,7 @@ CMFakeWebSocket >> initialize [
 	incoming := OrderedCollection new.
 	sent := OrderedCollection new.
 	connected := true.
+	closedByThePhone := false.
 	delay := 0
 ]
 
@@ -63,6 +72,7 @@ CMFakeWebSocket >> messages [
 { #category : 'initialization' }
 CMFakeWebSocket >> readMessage [
 	incoming ifEmpty: [
+		closedByThePhone ifTrue: [ ConnectionClosed signal: 'Closed by the phone' ].
 		connected := false.
 		^ '{}' ].
 	^ incoming removeFirst

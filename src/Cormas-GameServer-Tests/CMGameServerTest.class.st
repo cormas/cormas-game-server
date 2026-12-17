@@ -87,6 +87,13 @@ CMGameServerTest >> testNoFreePortRaisesAnError [
 ]
 
 { #category : 'tests' }
+CMGameServerTest >> testPhoneClosingItsConnectionEndsItsReadLoop [
+	| phone |
+	phone := (CMFakeWebSocket sayingBonjour: 'alice') beClosedByThePhone; yourself.
+	self shouldnt: [ server handleWebSocket: phone ] raise: ConnectionClosed
+]
+
+{ #category : 'tests' }
 CMGameServerTest >> testReconnectClosesOldConnection [
 	| old |
 	old := CMFakeWebSocket new.
