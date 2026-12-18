@@ -15,11 +15,6 @@ CMGameInitializerPresenterTest >> addressShown [
 ]
 
 { #category : 'running' }
-CMGameInitializerPresenterTest >> portShown [
-	^ (presenter instVarNamed: 'portLabel') label
-]
-
-{ #category : 'running' }
 CMGameInitializerPresenterTest >> setUp [
 	super setUp.
 	game := CMGame for: CMMockModel new.
@@ -34,18 +29,8 @@ CMGameInitializerPresenterTest >> tearDown [
 
 { #category : 'tests' }
 CMGameInitializerPresenterTest >> testBeforeConnectingNoAddressIsShown [
-	self assert: self addressShown equals: 'shown when you connect'
-]
 
-{ #category : 'tests' }
-CMGameInitializerPresenterTest >> testBeforeConnectingThePortIsNotChosen [
-	self assert: self portShown equals: 'chosen when you connect'
-]
-
-{ #category : 'tests' }
-CMGameInitializerPresenterTest >> testConnectShowsTheChosenPort [
-	presenter startServer.
-	self assert: self portShown equals: game server portNumber printString
+	self assertEmpty: self addressShown
 ]
 
 { #category : 'tests' }
@@ -65,15 +50,20 @@ CMGameInitializerPresenterTest >> testConnectStartsFromTheDefaultPort [
 
 { #category : 'tests' }
 CMGameInitializerPresenterTest >> testCopyPutsTheAddressInTheClipboard [
+
+	Clipboard clipboardText: ''.
 	presenter startServer.
-	(presenter instVarNamed: 'copyButton') click.
-	self assert: Clipboard clipboardText asString equals: self addressShown
+	(presenter instVarNamed: 'addressLabel') action value.
+	self
+		assert: Clipboard clipboardText asString
+		equals: self addressShown
 ]
 
 { #category : 'tests' }
 CMGameInitializerPresenterTest >> testDisconnectForgetsThePort [
+
 	presenter startServer.
 	presenter stopServer.
 	self deny: game server isRunning.
-	self assert: self addressShown equals: 'shown when you connect'
+	self assertEmpty: self addressShown
 ]
