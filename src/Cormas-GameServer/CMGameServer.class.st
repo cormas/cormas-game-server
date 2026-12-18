@@ -118,17 +118,17 @@ byId(''login'').addEventListener(''submit'', (e) => {
 
 { #category : 'as yet unclassified' }
 CMGameServer >> broadcast: aDictionaryOrString [
-	
-	mutex critical: [ 
-		self clients do: [ :client | 
-			client sendMessage: aDictionaryOrString ] ]
+	"Send to every connected client. The others get the state when they reconnect"
+
+	mutex critical: [
+			self connectedClients do: [ :client |
+				client sendMessage: aDictionaryOrString ] ]
 ]
 
 { #category : 'as yet unclassified' }
 CMGameServer >> broadcastStartGame [
 
-	mutex critical: [ 
-		self clients do: #sendGameStartedMessage ]
+	mutex critical: [ self connectedClients do: #sendGameStartedMessage ]
 ]
 
 { #category : 'testing' }
@@ -158,6 +158,12 @@ CMGameServer >> closeAllClients [
 			[ client sendMessage: (Dictionary new at: 'type' put: 'closed'; yourself).
 			client disconnect ] onErrorDo: [ :e | self log: e ] ].
 		clients removeAll ]
+]
+
+{ #category : 'accessing' }
+CMGameServer >> connectedClients [
+
+	^ self clients select: [ :each | each isConnected ]
 ]
 
 { #category : 'accessing' }

@@ -42,6 +42,22 @@ CMGameServerTest >> testBonjourWithoutNameIsNotRegistered [
 ]
 
 { #category : 'tests' }
+CMGameServerTest >> testBroadcastReachesOnlyConnectedPlayers [
+	"A player whose phone left, or who has no connection yet, gets the state when they reconnect"
+
+	| alice bob |
+	alice := CMFakeWebSocket new.
+	bob := CMFakeWebSocket new.
+	self register: 'alice' on: alice.
+	self register: 'bob' on: bob.
+	bob close.
+	server broadcast: { ('type' -> 'news') } asDictionary.
+	server broadcastStartGame.
+	self assert: (alice types includesAll: #( 'news' 'gameStarted' )).
+	self assert: bob types isEmpty
+]
+
+{ #category : 'tests' }
 CMGameServerTest >> testBusyPortMovesToTheNextFreePort [
 	| otherProgram busyPort |
 	otherProgram := ZnNetworkingUtils serverSocketOn: 0.
