@@ -214,8 +214,13 @@ CMGameInitializerPresenter >> showConnectedClients [
 
 { #category : 'as yet unclassified' }
 CMGameInitializerPresenter >> startServer [
+	self startServerOn: self class defaultPortNumber
+]
+
+{ #category : 'as yet unclassified' }
+CMGameInitializerPresenter >> startServerOn: aPortNumber [
 	self stopAllServers.
-	game server startOn: self class defaultPortNumber.
+	game server startOn: aPortNumber.
 	self beInConnectedMode
 ]
 

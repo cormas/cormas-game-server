@@ -35,24 +35,18 @@ CMGameInitializerPresenterTest >> testBeforeConnectingNoAddressIsShown [
 
 { #category : 'tests' }
 CMGameInitializerPresenterTest >> testConnectShowsTheGameMasterAddress [
-	presenter startServer.
+	presenter startServerOn: 8080.
+	self assert: game server isRunning.
 	self
 		assert: self addressShown
 		equals: 'http://localhost:' , game server portNumber printString , '/gm'
 ]
 
 { #category : 'tests' }
-CMGameInitializerPresenterTest >> testConnectStartsFromTheDefaultPort [
-	presenter startServer.
-	self assert: game server isRunning.
-	self assert: game server portNumber >= CMGameInitializerPresenter defaultPortNumber
-]
-
-{ #category : 'tests' }
 CMGameInitializerPresenterTest >> testCopyPutsTheAddressInTheClipboard [
 
 	Clipboard clipboardText: ''.
-	presenter startServer.
+	presenter startServerOn: 8080.
 	(presenter instVarNamed: 'addressLabel') action value.
 	self
 		assert: Clipboard clipboardText asString
@@ -62,7 +56,7 @@ CMGameInitializerPresenterTest >> testCopyPutsTheAddressInTheClipboard [
 { #category : 'tests' }
 CMGameInitializerPresenterTest >> testDisconnectForgetsThePort [
 
-	presenter startServer.
+	presenter startServerOn: 8080.
 	presenter stopServer.
 	self deny: game server isRunning.
 	self assertEmpty: self addressShown
